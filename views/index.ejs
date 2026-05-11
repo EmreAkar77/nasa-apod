@@ -1,0 +1,127 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script>
+  const asteroids = <%- JSON.stringify(asteroids || []).replace(/</g, '\\u003c') %>;
+</script>
+<script src="/js/main.js" defer></script>
+
+<div class="cosmos-bg"></div>
+
+<div class="main-container">
+  <div class="top-header">
+    <div class="logo fs-1">
+      NASA · Astronomy Picture of Day
+      <span>DAILY PICTURE</span>
+    </div>
+    <% if(nasa) { %>
+      <div class="date-badge fs-1"><%= new Date(nasa.date).toLocaleDateString("tr-TR") %></div>
+    <% } else { %>
+      <div class="date-badge">no data</div>
+    <% } %>
+  </div>
+
+  <% if (nasa) { %>
+  <div class="hero-img-wrap">
+    <img class="hero-img"
+      src="<%= nasa.hdurl %>"
+      alt="NASA APOD"
+    />
+    <div class="hd-badge">↗ HD</div>
+    <div class="hero-overlay-text">
+      <div class="hero-title"><%= nasa.title %></div>
+      <div class="hero-meta">
+        <span>NASA · APOD</span>
+        <span style="opacity:0.4">·</span>
+        <span>ASTRONOMY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AÇIKLAMA + SIDEBAR -->
+  <div class="info-bar">
+    <p class="hero-explanation"><%= nasa.explanation %>
+    </p>
+    <div class="info-sidebar">
+      <div class="copyright-block">
+        <span class="copyright-label">© Photographer</span>
+        <span class="copyright-name">Miloslav Druckmüller</span>
+      </div>
+      <a class="apod-link" href="https://apod.nasa.gov" target="_blank">
+        See NASA APOD →
+      </a>
+    </div>
+  </div>
+
+  <% } %>
+
+  <hr class="section-divider" />
+
+  <div id="imageModal" class="custom-modal">
+    <span class="close-btn">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+</div>
+
+<div class="section-header">
+  <div class="section-header-line"></div>
+  <h1 class="section-header-title">
+    <svg viewBox="0 0 36 36" width="32" height="32">
+      <circle cx="18" cy="18" r="4.5" fill="#00d4ff"/>
+      <ellipse cx="18" cy="18" rx="15" ry="6" fill="none" stroke="#00d4ff" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.45"/>
+      <ellipse cx="18" cy="18" rx="15" ry="6" fill="none" stroke="#00d4ff" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.45" transform="rotate(60 18 18)"/>
+      <circle cx="31.5" cy="15" r="2.5" fill="#ff6b35"/>
+    </svg>
+    Near-Earth Asteroid Close Approaches
+  </h1>
+  <div class="section-header-line"></div>
+</div><div class="page mt-0">
+  <div class="top-bar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="4.5" fill="#00d4ff"/>
+        <ellipse cx="18" cy="18" rx="15" ry="6" fill="none" stroke="#00d4ff" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.45"/>
+        <ellipse cx="18" cy="18" rx="15" ry="6" fill="none" stroke="#00d4ff" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.45" transform="rotate(60 18 18)"/>
+        <circle cx="31.5" cy="15" r="2.5" fill="#ff6b35"/>
+      </svg>
+      <div>
+        <div class="brand-name">SBDB Close-Approach</div>
+        <div class="brand-sub">NASA / JPL · API v1.5 · CNEOS</div>
+      </div>
+    </div>
+    <div class="live"><div class="live-dot"></div>LIVE FEED</div>
+  </div>
+
+  <div class="section-label"></div>
+
+  <div class="cards-scroll-wrapper">
+  <div class="cards-grid" id="cardsGrid"></div>
+</div>
+
+  <div class="section-label"></div>
+
+<footer class="apod-footer mt-0">
+  <div class="footer-overlay"></div>
+  <div class="footer-container">
+    <div class="footer-left">
+      <h3>NASA · APOD</h3>
+      <p>
+        Astronomy Picture of the Day (APOD) API verileri kullanılarak oluşturulmuştur.
+        Görseller ve açıklamalar NASA tarafından sağlanmaktadır..
+      </p>
+    </div>
+    <div class="footer-center">
+      <img src="https://www.nasa.gov/wp-content/uploads/2023/04/nasa-logo-web-rgb.png" alt="NASA Logo">
+    </div>
+    <div class="footer-right">
+      <p class="small-text">
+        This project is not affiliated with NASA.<br>
+        Data source: APOD API (api.nasa.gov)
+      </p>
+      <a href="https://nasa.gov" target="_blank">Visit Official NASA →</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Cosmic APOD Viewer • Built for educational purposes</span>
+  </div>
+</footer>
